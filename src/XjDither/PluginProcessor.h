@@ -102,12 +102,6 @@ private:
 		return (a + b) * (0.5 * kInvScale);
 	}
 
-	void fillNoise (double* dst, int n, int ch) noexcept
-	{
-		for (int i = 0; i < n; ++i)
-			dst[i] = tpdfSample (ch);
-	}
-
 	//==============================================================================
 	template <typename FloatType>
 	void applyDither (juce::AudioBuffer<FloatType>& buffer);
