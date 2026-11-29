@@ -46,9 +46,6 @@ void XjDitherProcessor::releaseResources() {}
 template <typename FloatType>
 void XjDitherProcessor::applyDither (juce::AudioBuffer<FloatType>& buffer)
 {
-	constexpr int kChunk = 256;
-	double noise[kChunk];
-
 	// state[] only has two RNG streams
 	const int numChannels = juce::jmin (buffer.getNumChannels(), 2);
 	const int numSamples  = buffer.getNumSamples();
@@ -57,17 +54,9 @@ void XjDitherProcessor::applyDither (juce::AudioBuffer<FloatType>& buffer)
 	{
 		FloatType* data = buffer.getWritePointer (ch);
 
-		for (int start = 0; start < numSamples; start += kChunk)
-		{
-			const int n = juce::jmin (kChunk, numSamples - start);
-
-			for (int i = 0; i < n; ++i)
-				noise[i] = tpdfSample (ch);
-
-			for (int i = 0; i < n; ++i)
-				data[start + i] = static_cast<FloatType> (
-					quantise24 (static_cast<double> (data[start + i]) + noise[i]));
-		}
+		for (int i = 0; i < numSamples; ++i)
+			data[i] = static_cast<FloatType> (
+				quantise24 (static_cast<double> (data[i]) + tpdfSample (ch)));
 	}
 }
 
