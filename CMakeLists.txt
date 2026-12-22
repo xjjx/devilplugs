@@ -8,7 +8,6 @@ add_subdirectory(chowdsp_wdf)
 add_subdirectory(clap-juce-extensions EXCLUDE_FROM_ALL)
 
 set(JUCE_VST3_SDK_PATH "${CMAKE_CURRENT_SOURCE_DIR}/vst3sdk")
-juce_set_vst2_sdk_path("${CMAKE_CURRENT_SOURCE_DIR}/VST_SDK_2.4")
 
 # ── Helper: configure a JUCE plugin target ────────────────────────────────────
 # Usage: xj_add_plugin(<target> <plugin_code> <lv2_slug> <src> [CHOWDSP])
@@ -20,7 +19,7 @@ function(xj_add_plugin TARGET PLUGIN_CODE LV2_SLUG SRC)
         COMPANY_NAME                "XjDevilPlugs"
         PLUGIN_MANUFACTURER_CODE    Ystu
         PLUGIN_CODE                 ${PLUGIN_CODE}
-        FORMATS                     LV2 VST VST3
+        FORMATS                     LV2 VST3
         PRODUCT_NAME                ${TARGET}
         IS_SYNTH                    FALSE
         NEEDS_MIDI_INPUT            FALSE

@@ -24,9 +24,6 @@ jobs:
           libgl1-mesa-dev libasound2-dev \
           libfreetype6-dev libfontconfig1-dev
 
-    - name: Get VST2 SDK
-      run: git clone https://github.com/R-Tur/VST_SDK_2.4.git
-
     - name: Get JUCE commit hash
       run: echo "JUCE_HASH=$(git rev-parse HEAD:juce)" >> $GITHUB_ENV
 
@@ -49,7 +46,6 @@ jobs:
     - name: Collect Artifacts
       run: |
         mkdir -p release
-        mv build/*_artefacts/Release/VST/*.so release/
         mv build/*_artefacts/Release/LV2/*.lv2 release/
         mv build/*_artefacts/Release/VST3/*.vst3 release/
         mv build/*_artefacts/Release/CLAP/*.clap release/
@@ -67,9 +63,6 @@ jobs:
       uses: actions/checkout@v6
       with:
         submodules: recursive
-
-    - name: Get VST2 SDK
-      run: git clone https://github.com/R-Tur/VST_SDK_2.4.git
 
     - name: Get JUCE commit hash
       run: echo "JUCE_HASH=$(git rev-parse HEAD:juce)" >> $GITHUB_ENV
@@ -94,7 +87,6 @@ jobs:
       shell: pwsh
       run: |
         New-Item -ItemType Directory -Force release | Out-Null
-        Move-Item build\*_artefacts\Release\VST\*.dll  release\
         Move-Item build\*_artefacts\Release\VST3\*.vst3 release\
         Move-Item build\*_artefacts\Release\LV2\*.lv2  release\
         Move-Item build\*_artefacts\Release\CLAP\*.clap  release\
